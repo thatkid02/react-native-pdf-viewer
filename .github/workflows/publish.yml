@@ -22,11 +22,11 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       with:
         fetch-depth: 0
 
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
       with:
         node-version: '24'
         registry-url: 'https://registry.npmjs.org'
@@ -39,6 +39,7 @@ jobs:
         git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
     - name: Release and Publish
-      run: yarn release -- --increment ${{ github.event.inputs.bump }}
+      run: yarn release -- --increment "$BUMP"
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        BUMP: ${{ github.event.inputs.bump }}
